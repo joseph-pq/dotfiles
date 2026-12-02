@@ -174,4 +174,5 @@ sudo snap install vale
 
 Follow [doc](https://github.com/jesseduffield/lazygit?tab=readme-ov-file#debian-and-ubuntu)
 
-
+# uv
+versions used: 0.13.9
