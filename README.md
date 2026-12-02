@@ -126,6 +126,18 @@ Follow the steps to install oh-my-zsh from [repository](https://ohmyz.sh/#instal
 - https://github.com/zsh-users/zsh-autosuggestions/blob/master/INSTALL.md#oh-my-zsh
 - https://github.com/romkatv/powerlevel10k?tab=readme-ov-file#oh-my-zsh
 
+#### Starship
+
+```bash
+curl -sS https://starship.rs/install.sh | sh
+```
+
+Apply font config:
+
+```bash
+fc-cache -f
+```
+
 #### TMUX
 
 This section is based on the [TMUX plugin manager repository](https://github.com/tmux-plugins/tpm).
