@@ -305,3 +305,5 @@ source ~/.personal_env 2> /dev/null
 
 autoload -U +X bashcompinit && bashcompinit
 complete -o nospace -C /usr/bin/terraform terraform
+alias rmm="trash-put"
+export PATH="$PATH:$HOME/go/bin"
