@@ -68,6 +68,6 @@ opacity = 0.999
 family = "0xProto Nerd Font"
 
 [general]
-import = ["~/.config/alacritty/themes/alacritty-theme/themes/tokyo-night.toml"]
+import = ["~/.local/share/nvim/lazy/cyberdream.nvim/extras/alacritty/cyberdream.toml"]
 
 [terminal]
