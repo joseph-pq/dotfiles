@@ -1,24 +1,15 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-# if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-#   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-# fi
-
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
 # Path to your oh-my-zsh installation.
 export ZSH="${HOME}/.oh-my-zsh"
+typeset -U path PATH
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-# ZSH_THEME="powerlevel10k/powerlevel10k"
 ZSH_THEME=""
-# POWERLEVEL10k_MODE='awesome-fontconfig'
-# POWERLEVEL10k_MODE=(dir rbenv vcs)
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -91,10 +82,12 @@ plugins=(
 	pdm
 )
 
-source $ZSH/oh-my-zsh.sh
+DISABLE_MAGIC_FUNCTIONS="true"
+fpath+=("${ZDOTDIR:-$HOME}/.zsh_functions")
+
+source "$ZSH/oh-my-zsh.sh"
 
 # User configuration
-DISABLE_MAGIC_FUNCTIONS="true"
 # Set size
 tabs 4
 
@@ -114,12 +107,6 @@ fi
 
 export PATH="$PATH:$HOME/bin"
 export PATH="$PATH:$HOME/.local/bin"
-
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-# [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
-# zsh highlight
-source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # direnv
 eval "$(direnv hook zsh)"
@@ -175,8 +162,6 @@ export FZF_DEFAULT_COMMAND="fdfind --hidden"
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_ALT_C_COMMAND="$FZF_DEFAULT_COMMAND --type d"
 
-fpath+=${ZDOTDIR:-~}/.zsh_functions
-
 alias cmakegdb='cmake -DCMAKE_BUILD_TYPE=Debug ..'
 alias cmakeclang='cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1 ..'
 alias cmakesanitizer='cmake .. -DCMAKE_CXX_FLAGS="-fsanitize=address  -fsanitize=leak -g" -DCMAKE_C_FLAGS="-fsanitize=address  -fsanitize=leak -g" -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address  -fsanitize=leak" -DCMAKE_MODULE_LINKER_FLAGS="-fsanitize=address  -fsanitize=leak"'
@@ -207,8 +192,6 @@ export TF_CPP_MIN_LOG_LEVEL='3'
 # Node Version Manager
 export NVM_DIR="$HOME/.nvm"
 source ~/.config/zfunc/lazy-nvm.sh
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # UV
 alias pp='uv run python'
@@ -247,13 +230,10 @@ export PATH="$HOME/.local/ActiveState/StateTool/release/bin:$PATH"
 # -- STOP ACTIVESTATE INSTALLATION
 # -- START ACTIVESTATE DEFAULT RUNTIME ENVIRONMENT
 export PATH="$HOME/.cache/activestate/bin:$PATH"
-if [[ ! -z "$ACTIVESTATE_ACTIVATED" && -f "$ACTIVESTATE_ACTIVATED/activestate.yaml" ]]; then
+if [[ -n "$ACTIVESTATE_ACTIVATED" && -f "$ACTIVESTATE_ACTIVATED/activestate.yaml" ]]; then
   echo "State Tool is operating on project $ACTIVESTATE_ACTIVATED_NAMESPACE, located at $ACTIVESTATE_ACTIVATED"
 fi
 # -- STOP ACTIVESTATE DEFAULT RUNTIME ENVIRONMENT
-
-# enable undercurl
-export KONSOLE_VERSION="230804"
 
 # Rust
 . "$HOME/.cargo/env"
@@ -266,7 +246,7 @@ export VALE_STYLES_PATH="$HOME/.config/vale/styles"
 alias chrome="google-chrome"
 alias get_size="du -sh $(ls -A) | sort -h | tac | head"
 alias zshconfig="nvim ~/.zshrc"
-alias zshsource="source ~/.zshrc"
+alias zshrestart="exec zsh"
 alias lss="ls -lhtr"
 alias grep='grep --color=auto --exclude-dir={.bzr,CVS,.git,.hg,.svn,.idea,.tox,.venv,.mypy_cache,.pytest_cache,.cache,.eggs,build,dist,node_modules,__pycache__,venv}'
 alias decolor="sed $'s/\e\\[[0-9;:]*[a-zA-Z]//g' | sed 's/\r//g' | sed 's/\^\[\[0;31m//g' | sed 's/\^\[\[0;31m//g' | sed 's/\^\[\[0m//g' | sed 's/\^M\\$//g'"
@@ -300,12 +280,18 @@ export GCL_MAX_JOB_NAME_PADDING=30 # or --maxJobNamePadding: limit padding aroun
 export GCL_QUIET=true # or --quiet: Suppress all job output
 alias gcl='gitlab-ci-local'
 
-source ~/.work_env 2> /dev/null
-source ~/.personal_env 2> /dev/null
+[[ -r "$HOME/.work_env" ]] && source "$HOME/.work_env"
+[[ -r "$HOME/.personal_env" ]] && source "$HOME/.personal_env"
 # export PATH="$PATH:$HOME/.nvm/versions/node/v24.3.0/bin"
 
-autoload -U +X bashcompinit && bashcompinit
-complete -o nospace -C /usr/bin/terraform terraform
+if (( $+commands[terraform] )); then
+  autoload -U +X bashcompinit && bashcompinit
+  complete -o nospace -C "$commands[terraform]" terraform
+fi
 alias rmm="trash-put"
 export PATH="$PATH:$HOME/go/bin"
+
+# zsh highlight
+source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
 eval "$(starship init zsh)"
