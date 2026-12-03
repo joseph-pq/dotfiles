@@ -66,8 +66,21 @@ opacity = 0.999
 
 [font.normal]
 family = "0xProto Nerd Font"
+style = "Regular"
+
+[font.italic]
+family = "0xProto Nerd Font"
+style = "Italic"
+
+[font.bold]
+family = "0xProto Nerd Font"
+style = "Bold"
+
+[font.bold_italic]
+family = "0xProto Nerd Font"
+style = "Bold Italic"
 
 [general]
-import = ["~/.local/share/nvim/lazy/cyberdream.nvim/extras/alacritty/cyberdream.toml"]
+import = ["~/.local/share/nvim/lazy/tokyonight.nvim/extras/alacritty/tokyonight_moon.toml"]
 
 [terminal]
